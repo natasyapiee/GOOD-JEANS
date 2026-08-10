@@ -1,0 +1,226 @@
+```javascript
+// ===== DATA DUMMY CELANA JEANS =====
+const products = [
+    {
+        id: 1,
+        nama: "Jeans Slim Fit Premium",
+        merek: "Levi's",
+        harga: 599000,
+        ketahanan: "Tinggi",
+        warna: "Indigo",
+        bahan: "Denim 100% Katun",
+        deskripsi: "Jeans slim fit premium dengan kualitas denim terbaik. Nyaman dipakai sehari-hari dengan jahitan yang kuat dan tahan lama.",
+        ukuran: "28-38",
+        gambar: "👖"
+    },
+    {
+        id: 2,
+        nama: "Jeans Straight Cut Classic",
+        merek: "Levi's",
+        harga: 649000,
+        ketahanan: "Tinggi",
+        warna: "Light Blue",
+        bahan: "Denim 98% Katun, 2% Elastane",
+        deskripsi: "Jeans straight cut klasik yang tidak pernah ketinggalan zaman. Cocok untuk berbagai kesempatan.",
+        ukuran: "30-40",
+        gambar: "👖"
+    },
+    {
+        id: 3,
+        nama: "Jeans Skinny Fit Modern",
+        merek: "Uniqlo",
+        harga: 299000,
+        ketahanan: "Sedang",
+        warna: "Black",
+        bahan: "Denim Stretch",
+        deskripsi: "Jeans skinny fit modern dengan bahan stretch yang fleksibel. Memberikan tampilan ramping dan stylish.",
+        ukuran: "27-36",
+        gambar: "👖"
+    },
+    {
+        id: 4,
+        nama: "Jeans Relaxed Fit Nyaman",
+        merek: "Uniqlo",
+        harga: 349000,
+        ketahanan: "Sedang",
+        warna: "Dark Blue",
+        bahan: "Denim Katun Premium",
+        deskripsi: "Jeans relaxed fit yang mengutamakan kenyamanan. Desain longgar cocok untuk aktivitas santai.",
+        ukuran: "29-42",
+        gambar: "👖"
+    },
+    {
+        id: 5,
+        nama: "Jeans Tapered Fit Trendy",
+        merek: "Zara",
+        harga: 499000,
+        ketahanan: "Standard",
+        warna: "Grey",
+        bahan: "Denim Campuran",
+        deskripsi: "Jeans tapered fit dengan potongan trendy. Tampilan fashionable untuk pria modern.",
+        ukuran: "28-36",
+        gambar: "👖"
+    },
+    {
+        id: 6,
+        nama: "Jeans Bootcut Vintage",
+        merek: "Zara",
+        harga: 549000,
+        ketahanan: "Standard",
+        warna: "Wash Blue",
+        bahan: "Denim 95% Katun, 5% Polyester",
+        deskripsi: "Jeans bootcut vintage dengan sentuhan retro. Kembali ke gaya klasik yang elegan.",
+        ukuran: "30-38",
+        gambar: "👖"
+    }
+];
+
+// ===== FUNGSI UMUM =====
+
+// Ambil parameter dari URL
+function getUrlParam(param) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+}
+
+// Format harga ke Rupiah
+function formatRupiah(angka) {
+    return 'Rp ' + angka.toLocaleString('id-ID');
+}
+
+// Dapatkan class ketahanan
+function getDurabilityClass(ketahanan) {
+    switch(ketahanan.toLowerCase()) {
+        case 'tinggi':
+            return 'durability-tinggi';
+        case 'sedang':
+            return 'durability-sedang';
+        default:
+            return 'durability-standard';
+    }
+}
+
+// ===== NAVIGASI MOBILE =====
+function initMobileNav() {
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
+}
+
+// ===== MODAL BOOKING =====
+function createBookingModal() {
+    // Cek jika modal sudah ada
+    if (document.getElementById('bookingModal')) return;
+    
+    const modalHTML = `
+        <div class="modal" id="bookingModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Booking War Celana Jeans</h2>
+                    <button class="close-btn" onclick="closeModal()">&times;</button>
+                </div>
+                <form id="bookingForm" onsubmit="handleBooking(event)">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap *</label>
+                        <input type="text" id="nama" required placeholder="Masukkan nama lengkap">
+                        <div class="error-message">Nama wajib diisi</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" required placeholder="contoh@email.com">
+                        <div class="error-message">Email tidak valid</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="model">Model Pilihan *</label>
+                        <select id="model" required>
+                            <option value="">Pilih model celana</option>
+                        </select>
+                        <div class="error-message">Pilih model celana</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Booking *</label>
+                        <input type="date" id="tanggal" required min="${new Date().toISOString().split('T')[0]}">
+                        <div class="error-message">Pilih tanggal booking</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Booking</button>
+                </form>
+            </div>
+        </div>
+    `;
+    
+    document.body.insertAdjacentHTML('beforeend', modalHTML);
+    
+    // Isi dropdown model
+    const modelSelect = document.getElementById('model');
+    if (modelSelect) {
+        products.forEach(product => {
+            const option = document.createElement('option');
+            option.value = product.nama;
+            option.textContent = ${product.nama} - ${product.merek} (${formatRupiah(product.harga)});
+            modelSelect.appendChild(option);
+        });
+        
+        // Jika ada parameter produk di URL, set sebagai default
+        const productId = getUrlParam('id');
+        if (productId) {
+            const product = products.find(p => p.id === parseInt(productId));
+            if (product) {
+                modelSelect.value = product.nama;
+            }
+        }
+    }
+}
+
+function openModal(productId = null) {
+    createBookingModal();
+    const modal = document.getElementById('bookingModal');
+    if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        // Set model jika ada productId
+        if (productId) {
+            const product = products.find(p => p.id === parseInt(productId));
+            if (product) {
+                const modelSelect = document.getElementById('model');
+                if (modelSelect) {
+                    modelSelect.value = product.nama;
+                }
+            }
+        }
+    }
+}
+
+function closeModal() {
+    const modal = document.getElementById('bookingModal');
+    if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+
+// Tutup modal jika klik di luar
+window.addEventListener('click', (e) => {
+    const modal = document.getElementById('bookingModal');
+    if (e.target === modal) {
+        closeModal();
+    }
+});
+
+// ===== HANDLE BOOKING FORM =====
+function handleBooking(event) {
+    event.preventDefault();
+    
+    // Reset error
+    document.querySelectorAll('.form-group').forEach(group => {
+        group.classList.remove('error');
+    });
+    
+    const nama = document.getElementById('nama').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const model = document.getElementById('model').va
