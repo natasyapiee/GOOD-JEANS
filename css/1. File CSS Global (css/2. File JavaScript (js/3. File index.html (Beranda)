@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeans Store - Celana Jeans Berkualitas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigasi -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">JEANS<span>STORE</span></a>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Beranda</a></li>
+                <li><a href="katalog.html">Katalog</a></li>
+                <li><a href="#" onclick="openModal(); return false;">Booking</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-image">👖</div>
+            <h1>Temukan Celana Jeans Impianmu</h1>
+            <p>Koleksi celana jeans berkualitas tinggi dengan berbagai model dan warna. Dari klasik hingga modern, kami punya semuanya untuk gayamu!</p>
+            <button class="btn btn-primary" id="ctaBooking">Booking War Celana Jeans</button>
+        </div>
+    </section>
+
+    <!-- Warna Unggulan -->
+    <section class="unggulan">
+        <div class="container">
+            <h2 class="section-title">Warna Unggulan</h2>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch indigo"></div>
+                    <h3>Indigo Klasik</h3>
+                    <p>Warna biru tua yang timeless dan mudah dipadukan</p>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch light"></div>
+                    <h3>Light Blue</h3>
+                    <p>Warna biru muda yang fresh dan kasual</p>
+                </
